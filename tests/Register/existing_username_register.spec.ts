@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-test.only('test', async ({ page }) => {
+test('test', async ({ page }) => {
+//Existing Username Register attempt
   await page.goto('https://parabank.parasoft.com/parabank/index.htm');
   await page.getByRole('link', { name: 'Register' }).click();
 
@@ -24,29 +25,14 @@ test.only('test', async ({ page }) => {
   await page.locator('[id="customer.ssn"]').click();
   await page.locator('[id="customer.ssn"]').fill('123');
   await page.locator('[id="customer.username"]').click();
-  await page.locator('[id="customer.username"]').fill('Sammy');
+   await page.locator('[id="customer.username"]').fill('john');
   await page.locator('[id="customer.password"]').click();
   await page.locator('[id="customer.password"]').click();
   await page.locator('[id="customer.password"]').fill('Sammy@1234');
   await page.locator('#repeatedPassword').click();
   await page.locator('#repeatedPassword').fill('Sammy@1234');
   await page.getByRole('button', { name: 'Register' }).click();
-
-
-  await page.getByRole('heading', { name: 'Account Services' }).click();
-  await page.getByText('Welcome Sam Smith').click();
-  await page.getByRole('link', { name: 'Open New Account' }).click();
-
-  await page.getByRole('link', { name: 'Open New Account' }).click();
-
-  await page.getByText('What type of Account would').click();
-  await page.locator('#type').selectOption('1');
-  await page.locator('#type').selectOption('0');
-  await page.getByRole('button', { name: 'Open New Account' }).click();
-  await page.getByRole('heading', { name: 'Account Opened!' }).click();
-  await page.getByText('Congratulations, your account').click();
-  await page.getByText('Your new account number:').click();
-   await page.getByText('Your new account number').click();
-  await page.getByRole('link', { name: 'Accounts Overview' }).click();
+await page.getByRole('cell', { name: 'This username already exists.' }).click();
 
 });
+

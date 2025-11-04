@@ -71,7 +71,7 @@ test.only('login-page', async ({ page }) => {
   await page.getByRole('heading', { name: 'Application Settings' }).click();
   await page.getByRole('heading', { name: 'Web Service' }).click();
   await page.getByRole('button', { name: 'Submit' }).click();
-  
+ 
 //Forum Page
   await page.getByRole('link', { name: 'Forum' }).click();
   await expect(page).toHaveURL(/forums/);
